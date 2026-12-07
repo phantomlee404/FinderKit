@@ -96,7 +96,10 @@ struct ContentView: View {
             }
             Spacer(minLength: 4)
             Button(model.extensionEnabled ? "管理扩展" : "去启用") { model.openExtensionSettings() }
-                .buttonStyle(.borderedProminent).tint(accent).foregroundStyle(.black)
+                .buttonStyle(.plain)
+                .font(.system(size: 12, weight: .semibold)).foregroundStyle(.black)
+                .padding(.horizontal, 14).padding(.vertical, 9)
+                .background(accent, in: RoundedRectangle(cornerRadius: 8))
         }.padding(18)
             .background(accent.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(accent.opacity(0.22)))

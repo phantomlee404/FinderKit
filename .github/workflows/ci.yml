@@ -20,6 +20,8 @@ jobs:
         run: |
           python3 -m py_compile Scripts/generate_project.py
           bash -n Scripts/build.sh Scripts/install.sh Scripts/generate_icon.sh
+      - name: Project generator regression tests
+        run: python3 -m unittest discover -s Scripts/tests -v
       - name: Universal build and signature verification
         run: ./Scripts/build.sh
       - name: Verify generated project is up to date

@@ -100,7 +100,7 @@ for name, files, product, bundle, plist, is_ext in [
     ("extension", ext_files + core_files, ext_product, "com.phantomlee404.FinderKit.FinderSync", "Extension-Info.plist", True),
 ]:
     target_name = "FinderKitExtension" if is_ext else "FinderKit"
-    builds = [obj(name + "/source/" + str(f), "PBXBuildFile", fileRef=refs[str(f.relative_to(ROOT))]) for f in files]
+    builds = [obj(name + "/source/" + str(f.relative_to(ROOT)), "PBXBuildFile", fileRef=refs[str(f.relative_to(ROOT))]) for f in files]
     sources = obj(name + "/sources", "PBXSourcesBuildPhase", buildActionMask="2147483647", files=builds, runOnlyForDeploymentPostprocessing="0")
     frameworks = obj(name + "/frameworks", "PBXFrameworksBuildPhase", buildActionMask="2147483647", files=[], runOnlyForDeploymentPostprocessing="0")
     resource_files = [] if is_ext else [obj("app/icon", "PBXBuildFile", fileRef=refs["Assets/AppIcon.icns"])]

@@ -22,17 +22,27 @@
 ### Task 1: 可测核心
 Files: Sources/FinderKitCore/{FinderContext,ActionRequest,FileCreator}.swift, Tests/FinderKitCoreTests/*.
 Interfaces: FinderContext.init(selectedURLs:targetedURL:isContainer:), copiedPaths, workingDirectory; ActionRequest.init(action:directory:), url, init(url:); FileCreator.createEmptyFile(named:in:), suggestedName(in:).
-- [ ] 写上下文/URL/文件安全测试，运行并记录 RED。
-- [ ] 实现核心，运行 swift test 直至 GREEN。
+- [x] 写上下文/URL/文件安全测试，运行并记录 RED。
+- [x] 实现核心，运行 swift test 直至 GREEN。
 
 ### Task 2: App 与扩展集成
 Files: App/*, Extension/*, Configuration/*, FinderKit.xcodeproj, Scripts/generate_project.py.
-- [ ] 实现原生设置界面、URL 冷启动处理、Terminal 调用与保存面板。
-- [ ] 实现三项菜单及禁用逻辑，菜单快照绑定到 NSMenuItem。
-- [ ] 生成 Xcode 双 target 与嵌入扩展，运行无签名 Debug/Release 构建。
+- [x] 实现原生设置界面、URL 冷启动处理、Terminal 调用与保存面板。
+- [x] 实现三项菜单及禁用逻辑，菜单快照绑定到 NSMenuItem。
+- [x] 生成 Xcode 双 target 与嵌入扩展，运行无签名 Debug/Release 构建。
 
 ### Task 3: 分发与验收
 Files: Scripts/{build,install}.sh, README.md, .github/workflows/ci.yml, LICENSE.
-- [ ] 添加无侵入安装、签名说明、手动验收清单、CI。
-- [ ] 跑完整测试、构建、plist/签名/包结构验证；独立 review 并修复问题。
-- [ ] 提交、设置 origin/main、推送；远程 SHA 验证。
+- [x] 添加无侵入安装、签名说明、手动验收清单、CI。
+- [x] 跑完整测试、构建、plist/签名/包结构验证；独立 review 并修复问题。
+- [x] 提交、设置 origin/main、推送；远程 SHA 验证。
+
+## Execution ledger
+
+- Task 1: API skeleton RED → 15 tests GREEN。
+- Task 2: Debug 与 universal Release 构建通过；分层 ad-hoc 签名通过。
+- Final review: 独立只读 reviewer，三项 Important 均以回归 RED → GREEN 修复；完整 20/20 Swift + 1/1 Python 测试通过。
+- Ruling: GitHub 直接分发，不承诺 App Store 审核；正式分发需要开发者身份和公证。
+- Ruling: 不更改用户扩展开关；真实 Finder 和 Terminal pwd 仍需用户手动验收。
+- Ruling: 固定 Terminal 与 macOS 13+；不额外引入终端选择器或模板系统。
+- Details: docs/VERIFICATION.md。

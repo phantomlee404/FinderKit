@@ -4,7 +4,7 @@ import Darwin
 public enum FileCreator {
     public static func validateDirectory(_ directory: URL) throws {
         guard directory.isFileURL, !directory.path.contains("\0"),
-              (try? directory.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else {
+              (try? directory.resolvingSymlinksInPath().resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else {
             throw FinderKitError.invalidDirectory
         }
     }

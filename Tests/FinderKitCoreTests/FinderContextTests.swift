@@ -41,6 +41,41 @@ final class FinderContextTests: XCTestCase {
         XCTAssertEqual(FinderContext(selectedURLs: [root], targetedURL: root, isContainer: false).workingDirectory?.path, root.path)
         XCTAssertEqual(FinderContext(selectedURLs: [app], targetedURL: root, isContainer: false).workingDirectory?.path, root.path)
     }
+    func testContainerInsideApplicationPackageUsesThePackageDirectory() throws {
+        let app = root.appendingPathComponent("Demo.app")
+        try FileManager.default.createDirectory(at: app, withIntermediateDirectories: true)
+        let context = FinderContext(selectedURLs: [], targetedURL: app, isContainer: true)
+        XCTAssertEqual(context.workingDirectory?.path, app.path)
+    }
+    func testDirectorySymlinkUsesLinkedDirectoryAndPreservesCopiedPath() throws {
+        let folder = root.appendingPathComponent("actual")
+        let link = root.appendingPathComponent("shortcut")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: folder)
+        let context = FinderContext(selectedURLs: [link], targetedURL: root, isContainer: false)
+        XCTAssertEqual(context.copiedPaths, link.path)
+        XCTAssertEqual(context.workingDirectory?.path, link.path)
+    }
+    func testFileAndPackageSymlinksUseOriginalParentDirectory() throws {
+        let package = root.appendingPathComponent("Demo.app")
+        let file = root.appendingPathComponent("notes.txt")
+        try FileManager.default.createDirectory(at: package, withIntermediateDirectories: true)
+        try Data().write(to: file)
+        for (index, target) in [package, file].enumerated() {
+            let link = root.appendingPathComponent("shortcut-\(index)")
+            try FileManager.default.createSymbolicLink(at: link, withDestinationURL: target)
+            let context = FinderContext(selectedURLs: [link], targetedURL: root, isContainer: false)
+            XCTAssertEqual(context.workingDirectory?.path, root.path)
+            XCTAssertEqual(context.copiedPaths, link.path)
+        }
+    }
+    func testDanglingSymlinkCanBeCopiedButDisablesDirectoryActions() throws {
+        let link = root.appendingPathComponent("dangling")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: root.appendingPathComponent("missing"))
+        let context = FinderContext(selectedURLs: [link], targetedURL: root, isContainer: false)
+        XCTAssertEqual(context.copiedPaths, link.path)
+        XCTAssertNil(context.workingDirectory)
+    }
     func testAbsentAndRemoteContextsAreDisabled() {
         XCTAssertNil(FinderContext(selectedURLs: [], targetedURL: nil, isContainer: false).workingDirectory)
         let remote = URL(string: "https://example.invalid/file")!

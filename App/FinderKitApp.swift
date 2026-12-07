@@ -6,7 +6,7 @@ struct FinderKitApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
     var body: some Scene {
-        WindowGroup("FinderKit") {
+        Window("FinderKit", id: "main") {
             ContentView(model: AppModel.shared)
                 .frame(minWidth: 800, minHeight: 620)
         }

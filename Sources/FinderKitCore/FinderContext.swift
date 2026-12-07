@@ -3,8 +3,10 @@ import Foundation
 /// Immutable menu-time snapshot. Container menus deliberately ignore stale selections.
 public struct FinderContext {
     public let itemURLs: [URL]
+    private let isContainer: Bool
 
     public init(selectedURLs: [URL], targetedURL: URL?, isContainer: Bool) {
+        self.isContainer = isContainer
         let candidates = isContainer ? targetedURL.map { [$0] } ?? [] :
             (selectedURLs.isEmpty ? targetedURL.map { [$0] } ?? [] : selectedURLs)
         var seen = Set<String>()
@@ -18,8 +20,9 @@ public struct FinderContext {
 
     public var workingDirectory: URL? {
         let directories = itemURLs.compactMap { url -> URL? in
-            guard let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isPackageKey]),
-                  values.isDirectory != nil else { return nil }
+            guard let values = try? url.resolvingSymlinksInPath().resourceValues(forKeys: [.isDirectoryKey, .isPackageKey, .isSymbolicLinkKey]),
+                  values.isDirectory != nil, values.isSymbolicLink != true else { return nil }
+            if isContainer { return values.isDirectory == true ? url : nil }
             return values.isDirectory == true && values.isPackage != true ? url : url.deletingLastPathComponent()
         }
         guard directories.count == itemURLs.count, let first = directories.first,

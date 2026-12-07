@@ -44,6 +44,18 @@ final class FileCreatorTests: XCTestCase {
         let file = try FileCreator.createEmptyFile(named: "file", in: root)
         XCTAssertThrowsError(try FileCreator.createEmptyFile(named: "a", in: file))
     }
+    func testCreatesThroughDirectorySymlinkAndReservesDanglingFilename() throws {
+        let folder = root.appendingPathComponent("actual")
+        let link = root.appendingPathComponent("shortcut")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: folder)
+        let created = try FileCreator.createEmptyFile(named: "via-link.txt", in: link)
+        XCTAssertEqual(created.deletingLastPathComponent().path, link.path)
+        XCTAssertEqual(try Data(contentsOf: folder.appendingPathComponent("via-link.txt")), Data())
+        try FileManager.default.createSymbolicLink(at: folder.appendingPathComponent("未命名.txt"),
+            withDestinationURL: folder.appendingPathComponent("missing"))
+        XCTAssertEqual(try FileCreator.suggestedName(in: link), "未命名 2.txt")
+    }
     func testConcurrentCreationHasExactlyOneWinner() {
         let lock = NSLock()
         var successes = 0
