@@ -65,7 +65,7 @@ struct ContentView: View {
                 Text("不修改 Finder\n不收集任何文件数据")
                     .font(.system(size: 11)).foregroundStyle(.secondary).lineSpacing(4)
                 Divider().padding(.vertical, 4)
-                Text("FinderKit 1.0.0\nmacOS 13+")
+                Text("FinderKit 1.0.1\nmacOS 13+")
                     .font(.system(size: 10, design: .monospaced)).foregroundStyle(.tertiary).lineSpacing(4)
             }.padding(.bottom, 18)
         }.padding(.horizontal, 18).frame(width: 172)

@@ -7,6 +7,8 @@ let package = Package(
     products: [.library(name: "FinderKitCore", targets: ["FinderKitCore"])],
     targets: [
         .target(name: "FinderKitCore"),
-        .testTarget(name: "FinderKitCoreTests", dependencies: ["FinderKitCore"])
+        .testTarget(name: "FinderKitCoreTests", dependencies: ["FinderKitCore"]),
+        .target(name: "FinderKitMenu", dependencies: ["FinderKitCore"], path: "Extension", exclude: ["FinderSync.swift"]),
+        .testTarget(name: "FinderKitMenuTests", dependencies: ["FinderKitMenu", "FinderKitCore"])
     ]
 )

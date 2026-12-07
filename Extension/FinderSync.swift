@@ -4,6 +4,10 @@ import OSLog
 
 final class FinderSync: FIFinderSync {
     private let logger = Logger(subsystem: "com.phantomlee404.FinderKit.FinderSync", category: "Menu")
+    private lazy var actions = FinderMenuActions(writePaths: { paths in
+        NSPasteboard.general.clearContents()
+        return NSPasteboard.general.setString(paths, forType: .string)
+    }, openURL: { NSWorkspace.shared.open($0) })
 
     override init() {
         super.init()
@@ -16,51 +20,36 @@ final class FinderSync: FIFinderSync {
         switch menuKind {
         case .contextualMenuForContainer: isContainer = true
         case .contextualMenuForItems: isContainer = false
-        default: return nil // Do not inject actions into toolbar or sidebar contexts.
+        default: return nil
         }
         let controller = FIFinderSyncController.default()
         let context = FinderContext(selectedURLs: controller.selectedItemURLs() ?? [],
                                     targetedURL: controller.targetedURL(), isContainer: isContainer)
-        let menu = NSMenu(title: "FinderKit")
-        menu.autoenablesItems = false
-        let copy = item("复制路径", symbol: "doc.on.clipboard", action: #selector(copyPaths(_:)), payload: context.copiedPaths)
-        copy.isEnabled = !context.copiedPaths.isEmpty
-        menu.addItem(copy)
-        let directory = context.workingDirectory
-        let terminal = item("在此打开终端", symbol: "terminal", action: #selector(openTerminal(_:)), payload: directory)
-        terminal.isEnabled = directory != nil
-        menu.addItem(terminal)
-        let create = item("新建文件…", symbol: "doc.badge.plus", action: #selector(newFile(_:)), payload: directory)
-        create.isEnabled = directory != nil
-        menu.addItem(create)
-        return menu
+        return actions.makeMenu(context: context, target: self, copyAction: #selector(copyPaths(_:)),
+                                terminalAction: #selector(openTerminal(_:)), newFileAction: #selector(newFile(_:)))
     }
 
-    private func item(_ title: String, symbol: String, action: Selector, payload: Any?) -> NSMenuItem {
-        let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
-        item.target = self
-        item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: title)
-        // Each item owns its immutable snapshot: later Finder events cannot change its target.
-        item.representedObject = payload
-        return item
-    }
-
+    // Finder calls selectors on this principal object, not an arbitrary item.target.
     @objc private func copyPaths(_ sender: NSMenuItem) {
-        guard let paths = sender.representedObject as? String, !paths.isEmpty else { return }
-        NSPasteboard.general.clearContents()
-        if !NSPasteboard.general.setString(paths, forType: .string) {
-            logger.error("Could not write the general pasteboard")
-        }
+        logger.info("Finder command received: copy-path")
+        reportResult(actions.copyPaths(from: sender))
     }
 
-    @objc private func openTerminal(_ sender: NSMenuItem) { send(.terminal, from: sender) }
-    @objc private func newFile(_ sender: NSMenuItem) { send(.newFile, from: sender) }
+    @objc private func openTerminal(_ sender: NSMenuItem) {
+        logger.info("Finder command received: terminal")
+        reportResult(actions.open(.terminal, from: sender))
+    }
 
-    private func send(_ action: FinderAction, from sender: NSMenuItem) {
-        guard let directory = sender.representedObject as? URL,
-              let url = ActionRequest(action: action, directory: directory).url else { return }
-        if !NSWorkspace.shared.open(url) {
-            logger.error("Could not launch FinderKit; check app installation and URL registration")
+    @objc private func newFile(_ sender: NSMenuItem) {
+        logger.info("Finder command received: new-file")
+        reportResult(actions.open(.newFile, from: sender))
+    }
+
+    private func reportResult(_ succeeded: Bool) {
+        if succeeded { logger.info("Finder command dispatched successfully") }
+        else {
+            logger.error("Finder command failed: missing context, pasteboard failure, or app launch failure")
+            NSSound.beep()
         }
     }
 }

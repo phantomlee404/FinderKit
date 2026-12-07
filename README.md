@@ -12,6 +12,12 @@
 
 支持文件、文件夹及文件夹空白处菜单。选择多个文件时，只有目标工作目录一致才启用终端/新建文件；`.app` 等包使用父目录。空白处忽略残留选择。真实名称含换行的路径仍原样复制，因此按行拆分这类路径会有歧义。
 
+## 1.0.1 修复说明
+
+修复 1.0.0 中“右键菜单显示正常，但三项操作点击无响应”的问题：Finder 跨进程复制菜单时不保留 `representedObject`，现在用受支持的整数 `tag` 查找扩展进程内的上下文。保留最近 64 份快照，避免其他菜单覆盖当前目标；过期上下文安全拒绝，不会操作错误目录。另修复安装脚本在备份旧版后的中文提示变量解析问题。
+
+已通过真实 Finder 菜单验证复制路径、新建文件与终端启动请求。安装更新后请关闭旧的右键菜单，重新右键操作；必要时在系统设置重新启用扩展，使系统退出旧扩展进程。
+
 ## 环境要求
 
 - macOS **13.0+**，Apple Silicon / Intel。
@@ -88,9 +94,10 @@ CI 在 macOS runner 上执行核心测试、Python/脚本检查和 universal Rel
 
 ```text
 App/                        SwiftUI 启用界面、操作反馈、URL 入口、Terminal/保存面板
-Extension/                  Finder Sync 菜单与不可变上下文快照
+Extension/                  Finder Sync 菜单、tag 上下文快照与动作派发
 Sources/FinderKitCore/       上下文解析、受限 URL 协议、安全空文件创建
 Tests/FinderKitCoreTests/    真实临时目录测试与 URL 测试
+Tests/FinderKitMenuTests/    模拟 Finder 菜单跨进程属性复制的动作回归测试
 Configuration/              两个 target 的 Info.plist 与扩展沙盒 entitlement
 Scripts/                    可重复工程生成、构建、安装与图标生成
 FinderKit.xcodeproj/         双 target 原生 Xcode 工程与共享 scheme

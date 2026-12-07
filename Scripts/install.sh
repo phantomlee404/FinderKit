@@ -18,7 +18,7 @@ ditto "$app" "$staging/FinderKit.app"
 if [[ -e "$destination/FinderKit.app" ]]; then
     backup="$destination/FinderKit.backup.$(date +%Y%m%d-%H%M%S).app"
     mv "$destination/FinderKit.app" "$backup"
-    echo "旧版本已备份：$backup（回滚时移回 FinderKit.app）"
+    echo "旧版本已备份：${backup}（回滚时移回 FinderKit.app）"
 fi
 mv "$staging/FinderKit.app" "$destination/FinderKit.app"
 open "$destination/FinderKit.app"
