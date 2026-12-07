@@ -9,3 +9,5 @@ xcuserdata/
 *.dSYM/
 *.zip
 *.log
+
+__pycache__/

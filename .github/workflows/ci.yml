@@ -1,0 +1,30 @@
+name: macOS CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test-and-build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Core tests
+        run: swift test
+      - name: Validate scripts
+        run: |
+          python3 -m py_compile Scripts/generate_project.py
+          bash -n Scripts/build.sh Scripts/install.sh Scripts/generate_icon.sh
+      - name: Universal build and signature verification
+        run: ./Scripts/build.sh
+      - name: Verify generated project is up to date
+        run: git diff --exit-code -- FinderKit.xcodeproj
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FinderKit-macOS-adhoc
+          path: build/FinderKit-macOS.zip

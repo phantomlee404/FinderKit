@@ -1,0 +1,412 @@
+// !$*UTF8*$!
+{
+"archiveVersion" = "1";
+"classes" = {
+
+};
+"objectVersion" = "56";
+"objects" = {
+"70A4CDDEF57FD881C3AB2878" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "App/AppModel.swift";
+"sourceTree" = "SOURCE_ROOT";
+};
+"CECBEFE29ECD848A3F6537C7" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "App/ContentView.swift";
+"sourceTree" = "SOURCE_ROOT";
+};
+"06DABB7EEE5519D5E2CC4276" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "App/FinderKitApp.swift";
+"sourceTree" = "SOURCE_ROOT";
+};
+"EED084913E82FC7EADA9FEE0" = {
+"isa" = "PBXGroup";
+"name" = "App";
+"children" = ("70A4CDDEF57FD881C3AB2878", "CECBEFE29ECD848A3F6537C7", "06DABB7EEE5519D5E2CC4276");
+"sourceTree" = "<group>";
+};
+"79F552C30F8F248CD7BF48AE" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "Extension/FinderSync.swift";
+"sourceTree" = "SOURCE_ROOT";
+};
+"B8F906F63BE50B8893CA9CD1" = {
+"isa" = "PBXGroup";
+"name" = "Extension";
+"children" = ("79F552C30F8F248CD7BF48AE");
+"sourceTree" = "<group>";
+};
+"A3904413A10C911BB7254155" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "Sources/FinderKitCore/ActionRequest.swift";
+"sourceTree" = "SOURCE_ROOT";
+};
+"C553291DE02392CAA372D9B7" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "Sources/FinderKitCore/FileCreator.swift";
+"sourceTree" = "SOURCE_ROOT";
+};
+"B394A1C7782032912D5CFA02" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "Sources/FinderKitCore/FinderContext.swift";
+"sourceTree" = "SOURCE_ROOT";
+};
+"F711DAE59904F51287A6E66A" = {
+"isa" = "PBXGroup";
+"name" = "FinderKitCore";
+"children" = ("A3904413A10C911BB7254155", "C553291DE02392CAA372D9B7", "B394A1C7782032912D5CFA02");
+"sourceTree" = "<group>";
+};
+"D5C132752047920AD7907550" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "image.icns";
+"path" = "Assets/AppIcon.icns";
+"sourceTree" = "SOURCE_ROOT";
+};
+"35353DFBF6F55ACC7166C7D5" = {
+"isa" = "PBXGroup";
+"name" = "Assets";
+"children" = ("D5C132752047920AD7907550");
+"sourceTree" = "<group>";
+};
+"1E17A22AA5E7C725EC4BFFF7" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "text.plist.xml";
+"path" = "Configuration/App-Info.plist";
+"sourceTree" = "SOURCE_ROOT";
+};
+"F3F1E9B83E98E8781F7B1593" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "text.plist.xml";
+"path" = "Configuration/Extension-Info.plist";
+"sourceTree" = "SOURCE_ROOT";
+};
+"C7C11BEB4933210E98EBEF42" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "text.plist.xml";
+"path" = "Configuration/Extension.entitlements";
+"sourceTree" = "SOURCE_ROOT";
+};
+"167D631A267653294882717B" = {
+"isa" = "PBXGroup";
+"name" = "Configuration";
+"children" = ("1E17A22AA5E7C725EC4BFFF7", "F3F1E9B83E98E8781F7B1593", "C7C11BEB4933210E98EBEF42");
+"sourceTree" = "<group>";
+};
+"57E22DF2FCF18E685BEEF469" = {
+"isa" = "PBXFileReference";
+"explicitFileType" = "wrapper.application";
+"path" = "FinderKit.app";
+"sourceTree" = "BUILT_PRODUCTS_DIR";
+};
+"E0CCF979C0B08A004466B78F" = {
+"isa" = "PBXFileReference";
+"explicitFileType" = "wrapper.app-extension";
+"path" = "FinderKitExtension.appex";
+"sourceTree" = "BUILT_PRODUCTS_DIR";
+};
+"0A3E27B8CA818264D75C8D81" = {
+"isa" = "PBXGroup";
+"name" = "Products";
+"children" = ("57E22DF2FCF18E685BEEF469", "E0CCF979C0B08A004466B78F");
+"sourceTree" = "<group>";
+};
+"19F479106CE8C3BA8C106518" = {
+"isa" = "PBXGroup";
+"children" = ("EED084913E82FC7EADA9FEE0", "B8F906F63BE50B8893CA9CD1", "F711DAE59904F51287A6E66A", "35353DFBF6F55ACC7166C7D5", "167D631A267653294882717B", "0A3E27B8CA818264D75C8D81");
+"sourceTree" = "<group>";
+};
+"09AA38CEF3EA53936A20C858" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Debug";
+"buildSettings" = {
+"MACOSX_DEPLOYMENT_TARGET" = "13.0";
+"SDKROOT" = "macosx";
+"SWIFT_VERSION" = "5.0";
+"CLANG_ENABLE_MODULES" = "YES";
+"CLANG_ENABLE_OBJC_ARC" = "YES";
+"CODE_SIGN_STYLE" = "Manual";
+"CODE_SIGN_IDENTITY" = "-";
+"COMBINE_HIDPI_IMAGES" = "YES";
+"CURRENT_PROJECT_VERSION" = "1";
+"MARKETING_VERSION" = "1.0.0";
+"SWIFT_STRICT_CONCURRENCY" = "targeted";
+"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+"DEBUG_INFORMATION_FORMAT" = "dwarf";
+"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+"ENABLE_TESTABILITY" = "YES";
+};
+};
+"2C51B24F1BD0E37CCD3A85CD" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Release";
+"buildSettings" = {
+"MACOSX_DEPLOYMENT_TARGET" = "13.0";
+"SDKROOT" = "macosx";
+"SWIFT_VERSION" = "5.0";
+"CLANG_ENABLE_MODULES" = "YES";
+"CLANG_ENABLE_OBJC_ARC" = "YES";
+"CODE_SIGN_STYLE" = "Manual";
+"CODE_SIGN_IDENTITY" = "-";
+"COMBINE_HIDPI_IMAGES" = "YES";
+"CURRENT_PROJECT_VERSION" = "1";
+"MARKETING_VERSION" = "1.0.0";
+"SWIFT_STRICT_CONCURRENCY" = "targeted";
+"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "";
+"ENABLE_TESTABILITY" = "NO";
+};
+};
+"4F9780D05AFB226691EE6E8A" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("09AA38CEF3EA53936A20C858", "2C51B24F1BD0E37CCD3A85CD");
+"defaultConfigurationIsVisible" = "0";
+"defaultConfigurationName" = "Release";
+};
+"EBB30C28FB56077190499346" = {
+"isa" = "PBXContainerItemProxy";
+"containerPortal" = "244210E48437B6556980A702";
+"proxyType" = "1";
+"remoteGlobalIDString" = "DAFD16A6F1CF47F8D929D604";
+"remoteInfo" = "FinderKitExtension";
+};
+"965FF32F58B180754D654307" = {
+"isa" = "PBXTargetDependency";
+"target" = "DAFD16A6F1CF47F8D929D604";
+"targetProxy" = "EBB30C28FB56077190499346";
+};
+"1B4E4D10A2A8B5BCD20A107F" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "E0CCF979C0B08A004466B78F";
+"settings" = {
+"ATTRIBUTES" = ("RemoveHeadersOnCopy");
+};
+};
+"6B3E090DB545F4D7E323DB6E" = {
+"isa" = "PBXCopyFilesBuildPhase";
+"buildActionMask" = "2147483647";
+"dstPath" = "";
+"dstSubfolderSpec" = "13";
+"files" = ("1B4E4D10A2A8B5BCD20A107F");
+"name" = "Embed App Extensions";
+"runOnlyForDeploymentPostprocessing" = "0";
+};
+"FD5E6C22B0AC314B9ECAF6BF" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "70A4CDDEF57FD881C3AB2878";
+};
+"D890209EE5792A2AED9E4AA7" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "CECBEFE29ECD848A3F6537C7";
+};
+"4DF0C916471A8A628EF122CC" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "06DABB7EEE5519D5E2CC4276";
+};
+"9750BD9F83D0C22C20D5C073" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "A3904413A10C911BB7254155";
+};
+"458B799C3CCAAFED4A08446C" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "C553291DE02392CAA372D9B7";
+};
+"926BE2E7F990060C9F2E406F" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "B394A1C7782032912D5CFA02";
+};
+"6F77D3785F2EEC1E72A218DC" = {
+"isa" = "PBXSourcesBuildPhase";
+"buildActionMask" = "2147483647";
+"files" = ("FD5E6C22B0AC314B9ECAF6BF", "D890209EE5792A2AED9E4AA7", "4DF0C916471A8A628EF122CC", "9750BD9F83D0C22C20D5C073", "458B799C3CCAAFED4A08446C", "926BE2E7F990060C9F2E406F");
+"runOnlyForDeploymentPostprocessing" = "0";
+};
+"F3DC3E91A8687A5CB81076F4" = {
+"isa" = "PBXFrameworksBuildPhase";
+"buildActionMask" = "2147483647";
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = "0";
+};
+"8873B5EF177E320371062EA6" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "D5C132752047920AD7907550";
+};
+"0243DE6283AFEB6EFDD2B1F3" = {
+"isa" = "PBXResourcesBuildPhase";
+"buildActionMask" = "2147483647";
+"files" = ("8873B5EF177E320371062EA6");
+"runOnlyForDeploymentPostprocessing" = "0";
+};
+"702A057C813F700DC90695F1" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Debug";
+"buildSettings" = {
+"PRODUCT_NAME" = "$(TARGET_NAME)";
+"PRODUCT_BUNDLE_IDENTIFIER" = "com.phantomlee404.FinderKit";
+"INFOPLIST_FILE" = "Configuration/App-Info.plist";
+"GENERATE_INFOPLIST_FILE" = "NO";
+"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/../Frameworks");
+"ENABLE_HARDENED_RUNTIME" = "YES";
+"ENABLE_APP_SANDBOX" = "NO";
+"SKIP_INSTALL" = "NO";
+"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+"DEBUG_INFORMATION_FORMAT" = "dwarf";
+"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+"ENABLE_TESTABILITY" = "YES";
+};
+};
+"466D20FBCECD50304EB1AEB7" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Release";
+"buildSettings" = {
+"PRODUCT_NAME" = "$(TARGET_NAME)";
+"PRODUCT_BUNDLE_IDENTIFIER" = "com.phantomlee404.FinderKit";
+"INFOPLIST_FILE" = "Configuration/App-Info.plist";
+"GENERATE_INFOPLIST_FILE" = "NO";
+"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/../Frameworks");
+"ENABLE_HARDENED_RUNTIME" = "YES";
+"ENABLE_APP_SANDBOX" = "NO";
+"SKIP_INSTALL" = "NO";
+"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "";
+"ENABLE_TESTABILITY" = "NO";
+};
+};
+"6ED3F51C06D82728505F4355" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("702A057C813F700DC90695F1", "466D20FBCECD50304EB1AEB7");
+"defaultConfigurationIsVisible" = "0";
+"defaultConfigurationName" = "Release";
+};
+"319EE69D8F6F21EFCFDD06EB" = {
+"isa" = "PBXNativeTarget";
+"name" = "FinderKit";
+"productName" = "FinderKit";
+"productReference" = "57E22DF2FCF18E685BEEF469";
+"productType" = "com.apple.product-type.application";
+"buildConfigurationList" = "6ED3F51C06D82728505F4355";
+"buildPhases" = ("6F77D3785F2EEC1E72A218DC", "F3DC3E91A8687A5CB81076F4", "0243DE6283AFEB6EFDD2B1F3", "6B3E090DB545F4D7E323DB6E");
+"buildRules" = ();
+"dependencies" = ("965FF32F58B180754D654307");
+};
+"AD3D91FC20C87D4E149ABD70" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "79F552C30F8F248CD7BF48AE";
+};
+"0403759E4D77A72D23B7CFFA" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "A3904413A10C911BB7254155";
+};
+"FB90F40893B77493E3413FF3" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "C553291DE02392CAA372D9B7";
+};
+"662455092B61DA3411C8A222" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "B394A1C7782032912D5CFA02";
+};
+"D513CE300B03D32BB0678C88" = {
+"isa" = "PBXSourcesBuildPhase";
+"buildActionMask" = "2147483647";
+"files" = ("AD3D91FC20C87D4E149ABD70", "0403759E4D77A72D23B7CFFA", "FB90F40893B77493E3413FF3", "662455092B61DA3411C8A222");
+"runOnlyForDeploymentPostprocessing" = "0";
+};
+"17647CEE79A5BAFB518F9D41" = {
+"isa" = "PBXFrameworksBuildPhase";
+"buildActionMask" = "2147483647";
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = "0";
+};
+"D03FE1E748D3586B7D55B7D2" = {
+"isa" = "PBXResourcesBuildPhase";
+"buildActionMask" = "2147483647";
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = "0";
+};
+"8EBBD3330A31AF31E4AC1BBF" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Debug";
+"buildSettings" = {
+"PRODUCT_NAME" = "$(TARGET_NAME)";
+"PRODUCT_BUNDLE_IDENTIFIER" = "com.phantomlee404.FinderKit.FinderSync";
+"INFOPLIST_FILE" = "Configuration/Extension-Info.plist";
+"GENERATE_INFOPLIST_FILE" = "NO";
+"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/../Frameworks");
+"ENABLE_HARDENED_RUNTIME" = "YES";
+"ENABLE_APP_SANDBOX" = "YES";
+"SKIP_INSTALL" = "YES";
+"CODE_SIGN_ENTITLEMENTS" = "Configuration/Extension.entitlements";
+"APPLICATION_EXTENSION_API_ONLY" = "YES";
+"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+"DEBUG_INFORMATION_FORMAT" = "dwarf";
+"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+"ENABLE_TESTABILITY" = "YES";
+};
+};
+"82B223672D737C856998573E" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Release";
+"buildSettings" = {
+"PRODUCT_NAME" = "$(TARGET_NAME)";
+"PRODUCT_BUNDLE_IDENTIFIER" = "com.phantomlee404.FinderKit.FinderSync";
+"INFOPLIST_FILE" = "Configuration/Extension-Info.plist";
+"GENERATE_INFOPLIST_FILE" = "NO";
+"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/../Frameworks");
+"ENABLE_HARDENED_RUNTIME" = "YES";
+"ENABLE_APP_SANDBOX" = "YES";
+"SKIP_INSTALL" = "YES";
+"CODE_SIGN_ENTITLEMENTS" = "Configuration/Extension.entitlements";
+"APPLICATION_EXTENSION_API_ONLY" = "YES";
+"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "";
+"ENABLE_TESTABILITY" = "NO";
+};
+};
+"199E8CA744D8E96EF1CDA78A" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("8EBBD3330A31AF31E4AC1BBF", "82B223672D737C856998573E");
+"defaultConfigurationIsVisible" = "0";
+"defaultConfigurationName" = "Release";
+};
+"DAFD16A6F1CF47F8D929D604" = {
+"isa" = "PBXNativeTarget";
+"name" = "FinderKitExtension";
+"productName" = "FinderKitExtension";
+"productReference" = "E0CCF979C0B08A004466B78F";
+"productType" = "com.apple.product-type.app-extension";
+"buildConfigurationList" = "199E8CA744D8E96EF1CDA78A";
+"buildPhases" = ("D513CE300B03D32BB0678C88", "17647CEE79A5BAFB518F9D41", "D03FE1E748D3586B7D55B7D2");
+"buildRules" = ();
+"dependencies" = ();
+};
+"244210E48437B6556980A702" = {
+"isa" = "PBXProject";
+"attributes" = {
+"BuildIndependentTargetsInParallel" = "YES";
+"LastUpgradeCheck" = "1600";
+};
+"buildConfigurationList" = "4F9780D05AFB226691EE6E8A";
+"compatibilityVersion" = "Xcode 14.0";
+"developmentRegion" = "zh-Hans";
+"knownRegions" = ("zh-Hans", "en", "Base");
+"mainGroup" = "19F479106CE8C3BA8C106518";
+"productRefGroup" = "0A3E27B8CA818264D75C8D81";
+"projectDirPath" = "";
+"projectRoot" = "";
+"targets" = ("319EE69D8F6F21EFCFDD06EB", "DAFD16A6F1CF47F8D929D604");
+};
+};
+"rootObject" = "244210E48437B6556980A702";
+}
