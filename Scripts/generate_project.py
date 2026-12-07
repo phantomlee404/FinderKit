@@ -47,9 +47,10 @@ def encode(value):
 app_files = sorted((ROOT / "App").glob("*.swift"))
 ext_files = sorted((ROOT / "Extension").glob("*.swift"))
 core_files = sorted((ROOT / "Sources/FinderKitCore").glob("*.swift"))
+support_files = sorted((ROOT / "Sources/FinderKitAppSupport").glob("*.swift"))
 refs = {}
 groups = []
-for label, files in [("App", app_files), ("Extension", ext_files), ("FinderKitCore", core_files),
+for label, files in [("App", app_files), ("Extension", ext_files), ("FinderKitCore", core_files), ("FinderKitAppSupport", support_files),
                      ("Assets", sorted((ROOT / "Assets").glob("*.icns"))),
                      ("Configuration", sorted((ROOT / "Configuration").glob("*")))]:
     children = []
@@ -70,7 +71,7 @@ common = {
     "MACOSX_DEPLOYMENT_TARGET": "13.0", "SDKROOT": "macosx", "SWIFT_VERSION": "5.0",
     "CLANG_ENABLE_MODULES": "YES", "CLANG_ENABLE_OBJC_ARC": "YES",
     "CODE_SIGN_STYLE": "Manual", "CODE_SIGN_IDENTITY": "-", "COMBINE_HIDPI_IMAGES": "YES",
-    "CURRENT_PROJECT_VERSION": "2", "MARKETING_VERSION": "1.0.1",
+    "CURRENT_PROJECT_VERSION": "3", "MARKETING_VERSION": "1.0.2",
     "SWIFT_STRICT_CONCURRENCY": "targeted",
 }
 
@@ -96,7 +97,7 @@ embed_file = obj("extension-embed", "PBXBuildFile", fileRef=ext_product, setting
 embed = obj("embed-phase", "PBXCopyFilesBuildPhase", buildActionMask="2147483647", dstPath="", dstSubfolderSpec="13", files=[embed_file], name="Embed App Extensions", runOnlyForDeploymentPostprocessing="0")
 
 for name, files, product, bundle, plist, is_ext in [
-    ("app", app_files + core_files, app_product, "com.phantomlee404.FinderKit", "App-Info.plist", False),
+    ("app", app_files + core_files + support_files, app_product, "com.phantomlee404.FinderKit", "App-Info.plist", False),
     ("extension", ext_files + core_files, ext_product, "com.phantomlee404.FinderKit.FinderSync", "Extension-Info.plist", True),
 ]:
     target_name = "FinderKitExtension" if is_ext else "FinderKit"

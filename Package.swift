@@ -9,6 +9,8 @@ let package = Package(
         .target(name: "FinderKitCore"),
         .testTarget(name: "FinderKitCoreTests", dependencies: ["FinderKitCore"]),
         .target(name: "FinderKitMenu", dependencies: ["FinderKitCore"], path: "Extension", exclude: ["FinderSync.swift"]),
-        .testTarget(name: "FinderKitMenuTests", dependencies: ["FinderKitMenu", "FinderKitCore"])
+        .testTarget(name: "FinderKitMenuTests", dependencies: ["FinderKitMenu", "FinderKitCore"]),
+        .target(name: "FinderKitAppSupport"),
+        .testTarget(name: "FinderKitAppSupportTests", dependencies: ["FinderKitAppSupport"])
     ]
 )

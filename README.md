@@ -12,6 +12,18 @@
 
 支持文件、文件夹及文件夹空白处菜单。选择多个文件时，只有目标工作目录一致才启用终端/新建文件；`.app` 等包使用父目录。空白处忽略残留选择。真实名称含换行的路径仍原样复制，因此按行拆分这类路径会有歧义。
 
+## 1.0.2 后台运行
+
+FinderKit 现在是 **菜单栏后台工具**，不占 Dock。关闭设置窗口后继续后台运行：
+
+- **复制路径**：直接完成，不唤起 FinderKit 窗口。
+- **在此打开终端**：仅唤起 Terminal，不自动打开 FinderKit 设置。
+- **新建文件**：仅显示原生保存面板，不在后面创建设置窗口。
+- **打开设置**：点击菜单栏 FinderKit 图标 →「FinderKit 设置…」，或主动双击应用。
+- **退出后台程序**：通过菜单栏「退出 FinderKit」。系统管理的 Finder 扩展仍在，下一次终端/新建动作可以按需重新唤起后台程序。
+
+不注册登录启动项，不改变用户扩展开关。冷启动和已运行状态都已做真实 Finder 验证；具体边界见 `docs/VERIFICATION.md`。
+
 ## 1.0.1 修复说明
 
 修复 1.0.0 中“右键菜单显示正常，但三项操作点击无响应”的问题：Finder 跨进程复制菜单时不保留 `representedObject`，现在用受支持的整数 `tag` 查找扩展进程内的上下文。保留最近 64 份快照，避免其他菜单覆盖当前目标；过期上下文安全拒绝，不会操作错误目录。另修复安装脚本在备份旧版后的中文提示变量解析问题。
@@ -48,7 +60,7 @@ build/FinderKit-macOS.zip    # 同一 app 的压缩包
 1. 首次运行 FinderKit，点击 **去启用**。系统会打开 Finder 扩展管理界面。
 2. 打开 **FinderKit** 的开关。新系统通常位于「系统设置 → 通用 → 登录项与扩展 → 扩展 → Finder」；旧系统在「隐私与安全性 → 扩展 → Finder 扩展」。以应用按钮打开的位置为准。
 3. 回到 Finder 的普通本地目录，在文件、文件夹或空白处右键。菜单中会出现三项操作。
-4. 启用后不必保持主窗口打开。终端/新建文件会按需唤起主应用。
+4. 启用后可关闭设置窗口；程序留在菜单栏后台运行。终端/新建只按需唤起后台处理，不会自动展示设置窗口。
 
 若菜单尚未出现，先新开 Finder 窗口，再手动关闭并重新启用扩展；必要时由用户手动重新启动 Finder。可用 `pluginkit -m -A -D -i com.phantomlee404.FinderKit.FinderSync` 查看注册信息，但**注册成功不等于用户已启用**。搜索结果、最近使用、垃圾篓等虚拟目录未保证支持。
 
@@ -93,11 +105,13 @@ CONFIGURATION=Debug ./Scripts/build.sh
 CI 在 macOS runner 上执行核心测试、Python/脚本检查和 universal Release 构建，上传 ad-hoc 签名 zip。CI 不会提供 Developer ID 公证。
 
 ```text
-App/                        SwiftUI 启用界面、操作反馈、URL 入口、Terminal/保存面板
+App/                        惰性 SwiftUI 设置界面、菜单栏、Terminal/保存面板
+Sources/FinderKitAppSupport/ AppKit 后台生命周期、冷启动 URL 排队与显式设置入口
 Extension/                  Finder Sync 菜单、tag 上下文快照与动作派发
 Sources/FinderKitCore/       上下文解析、受限 URL 协议、安全空文件创建
 Tests/FinderKitCoreTests/    真实临时目录测试与 URL 测试
-Tests/FinderKitMenuTests/    模拟 Finder 菜单跨进程属性复制的动作回归测试
+Tests/FinderKitMenuTests/    菜单跨进程动作及非激活启动配置测试
+Tests/FinderKitAppSupportTests/ 后台冷/热启动与窗口生命周期回归测试
 Configuration/              两个 target 的 Info.plist 与扩展沙盒 entitlement
 Scripts/                    可重复工程生成、构建、安装与图标生成
 FinderKit.xcodeproj/         双 target 原生 Xcode 工程与共享 scheme

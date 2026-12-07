@@ -1,31 +1,18 @@
-import SwiftUI
 import AppKit
 
+/// AppKit owns launch events; no SwiftUI Window scene is created on URL launches.
 @main
-struct FinderKitApp: App {
-    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
-
-    var body: some Scene {
-        Window("FinderKit", id: "main") {
-            ContentView(model: AppModel.shared)
-                .frame(minWidth: 800, minHeight: 620)
-        }
-        .windowStyle(.hiddenTitleBar)
-        .defaultSize(width: 880, height: 680)
-        .commands {
-            CommandGroup(replacing: .newItem) {}
-        }
-    }
-}
-
-@MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate {
-    func application(_ application: NSApplication, open urls: [URL]) {
-        for url in urls { AppModel.shared.handle(url) }
-    }
-
-    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if !flag { sender.windows.first(where: { $0.canBecomeMain })?.makeKeyAndOrderFront(nil) }
-        return true
+struct FinderKitApp {
+    @MainActor
+    static func main() {
+        let application = NSApplication.shared
+        application.setActivationPolicy(.accessory)
+        let coordinator = AppCoordinator()
+        let delegate = BackgroundApplicationDelegate(
+            didLaunch: { coordinator.installMenus() },
+            showSettings: { coordinator.showSettings() },
+            handleURL: { coordinator.handleActionURL($0) })
+        application.delegate = delegate
+        withExtendedLifetime((coordinator, delegate)) { application.run() }
     }
 }

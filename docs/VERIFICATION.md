@@ -1,5 +1,33 @@
 # 验证记录
 
+## 1.0.2 后台运行验收（2026-12-08）
+
+### 实现与自动验证
+
+- 移除启动即创建窗口的 SwiftUI Window Scene，使用 AppKit agent 生命周期。Info.plist `LSUIElement=true`，activation policy 为 accessory；关闭设置窗口不退出后台程序。
+- 设置窗口只在主动打开应用、显式 reopen 或菜单栏设置命令时惰性创建，不参与窗口恢复。
+- Finder URL 启动配置 `activates=false`、`addsToRecentItems=false`；Terminal 本身仍正常激活，新建仅展示保存面板。
+- 冷启动早到的 URL 在应用初始化完成后按序处理，不用定时隐藏窗口的方式掩盖启动闪烁。
+- **31 个 Swift/XCTest 全部通过**。新增回归覆盖 launch/URL 到达先后顺序、初始化排队、新建不展示设置、显式打开/重开设置、关闭后保持运行、启动不激活主应用。关键用例均观察 RED → GREEN。
+- **2 个 Python 回归测试通过**；universal Release、Debug 构建及严格 ad-hoc 签名验证通过。zip 与安装 app 都是 1.0.2 / build 3，并确认 LSUIElement=true。
+
+### 已安装的真实 Finder 验收
+
+最终包已替换 `/Applications/FinderKit.app`，旧版保留备份。未重启 Finder、未改扩展开关；重载旧扩展进程后刷新已启用的注册，确认菜单只显示一组三项操作。
+
+1. **冷启动新建：通过。** 操作前主应用进程不存在。真实 Finder 右键新建后只出现 NSSavePanel；创建 `FinderKit-background-smoke.txt`，Finder 选中该 0-byte 文件。
+2. **冷启动终端：后台链路通过。** 再次退出主应用后，从真实 Finder 菜单请求终端；新进程收到该动作，未创建或显示设置窗口。Terminal 的系统打开实现未修改，本轮未读取实际 pwd。
+3. **后台热启动新建/取消：通过。** 同一后台进程再次接到新建请求，仅显示保存面板；取消不创建文件，也不出现设置页。
+4. **主动设置入口与后台存活：通过。** 主动打开应用能显示设置；关闭设置后进程继续运行。设置通过菜单栏入口或主动打开应用访问。
+
+应用自身的无路径 presentation 日志证实：冷新建进程、独立冷终端进程均报告 `settings window exists: false, visible: false`，且没有 Creating settings window 事件；后续热新建也保持 false。日志不记录请求路径。读取无窗口 agent 的某些 UI 自动化方法会主动发送 reopen，因此验收避免用这种方法制造“设置弹出”的假象。
+
+### 仍保留的边界
+
+本轮为作者自审与真实交互验证，没有声称新增独立 reviewer 审查。macOS 13/Intel 实机、正式 Developer ID 签名/公证仍未完成；不能把 universal 编译当成实机验收。后台模式不新增开机启动项，不隐藏用户主动打开的设置窗口。
+
+---
+
 ## 1.0.1 右键无响应修复（2026-12-08）
 
 ### 根因与修复

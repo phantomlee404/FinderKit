@@ -7,7 +7,17 @@ final class FinderSync: FIFinderSync {
     private lazy var actions = FinderMenuActions(writePaths: { paths in
         NSPasteboard.general.clearContents()
         return NSPasteboard.general.setString(paths, forType: .string)
-    }, openURL: { NSWorkspace.shared.open($0) })
+    }, openURL: { [weak self] url in
+        // Do not activate FinderKit; the requested Terminal/dialog owns foreground UI.
+        NSWorkspace.shared.open(url, configuration: BackgroundHostLaunch.configuration()) { _, error in
+            if let error {
+                let nsError = error as NSError
+                self?.logger.error("Background app launch failed: \(nsError.domain, privacy: .public) code \(nsError.code)")
+                DispatchQueue.main.async { NSSound.beep() }
+            }
+        }
+        return true // Submitted; asynchronous launch failures are reported above.
+    })
 
     override init() {
         super.init()
